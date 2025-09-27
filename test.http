@@ -1,0 +1,8 @@
+POST http://localhost:4000/api/projection
+Content-Type: application/json
+
+{
+  "startValue": 1000,
+  "startYear": 2025,
+  "rate": 0.05
+}

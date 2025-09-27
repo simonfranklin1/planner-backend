@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  createdAt DateTime @default(now())
+  simulations Simulation[]
+}
+
+model Simulation {
+  id        Int      @id @default(autoincrement())
+  name      String
+  startDate DateTime
+  rateReal  Float    @default(0.04)
+  status    String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  allocations Allocation[]
+}
+
+model Allocation {
+  id           Int      @id @default(autoincrement())
+  simulationId Int
+  simulation   Simulation @relation(fields: [simulationId], references: [id])
+  name         String
+  value        Float
+  createdAt    DateTime @default(now())
+}
